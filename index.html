@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هدهد | المنصة العقارية الإسلامية الذكية</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --g0:#050F08;--g1:#0B2416;--g2:#0F3D22;--g3:#1A5C38;--g4:#2E7D50;
+  --gold:#C9A84C;--gold2:#E4C776;--gold3:#F5E9C4;
+  --cream:#FAF6EC;--sand:#F0E8D4;--white:#fff;
+  --txt:#1A1208;--txt2:#4A3F2F;--txt3:#8A7B65;
+  --border:rgba(201,168,76,.22);--borderl:rgba(201,168,76,.12);
+  --sh1:0 2px 8px rgba(5,15,8,.07);--sh2:0 8px 28px rgba(5,15,8,.13);--sh3:0 20px 60px rgba(5,15,8,.2);
+  --r:999px;--rm:20px;--rs:12px;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--sand);color:var(--txt);direction:rtl;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 80% 50% at 50% -15%,rgba(15,61,34,.07),transparent),
+  url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C9A84C' fill-opacity='0.035'%3E%3Cpath d='M30 0l8.66 15H21.34L30 0zm0 60l-8.66-15h17.32L30 60zM0 30l15-8.66V38.66L0 30zm60 0L45 38.66V21.34L60 30z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;}
+#app{position:relative;z-index:1;}
+
+/* ── DISCOUNT BUBBLE ── */
+#discountBubble{
+  position:fixed;bottom:22px;left:22px;z-index:900;
+  background:linear-gradient(135deg,var(--g2),var(--g1));
+  color:var(--gold2);border:1.5px solid var(--gold);
+  border-radius:var(--rm);padding:12px 16px;max-width:230px;
+  box-shadow:var(--sh3);cursor:pointer;animation:bubblePop .4s ease;
+  font-size:12.5px;line-height:1.7;
+}
+#discountBubble strong{color:var(--gold2);font-size:14px;}
+#discountBubble .close-bub{float:left;cursor:pointer;opacity:.6;margin-right:6px;}
+@keyframes bubblePop{from{transform:scale(.7) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+
+/* ── NAVBAR ── */
+.navbar{
+  background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 100%);
+  padding:0 28px;display:flex;justify-content:space-between;align-items:center;
+  height:66px;position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 20px rgba(5,15,8,.4);
+}
+.navbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.logo-area{display:flex;align-items:center;gap:12px;}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 3px 10px rgba(0,0,0,.3);}
+.logo-text{font-family:'Amiri',serif;font-size:26px;font-weight:700;color:var(--gold);}
+.demo-badge{background:rgba(201,168,76,.15);color:var(--gold2);padding:3px 11px;
+  border-radius:var(--r);font-size:10px;font-weight:600;border:1px solid rgba(201,168,76,.25);}
+.gold-badge-nav{background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--g0);padding:2px 10px;border-radius:var(--r);font-size:10px;font-weight:800;}
+.user-info{display:flex;gap:7px;align-items:center;flex-wrap:wrap;}
+.lang-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);
+  padding:4px 11px;border-radius:var(--r);cursor:pointer;color:rgba(255,255,255,.7);
+  font-size:11px;font-family:'Cairo',sans-serif;transition:all .2s;}
+.lang-btn:hover{background:rgba(255,255,255,.13);color:#fff;}
+.login-btn{background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;
+  padding:6px 15px;border-radius:var(--r);cursor:pointer;color:var(--g0);
+  font-size:11.5px;font-weight:700;font-family:'Cairo',sans-serif;
+  box-shadow:0 3px 10px rgba(0,0,0,.2);transition:transform .15s;}
+.login-btn:hover{transform:translateY(-1px);}
+
+/* ── LOGIN OVERLAY ── */
+.login-overlay{position:fixed;inset:0;background:rgba(5,15,8,.88);
+  backdrop-filter:blur(12px);z-index:2000;display:none;
+  align-items:center;justify-content:center;padding:20px;}
+.login-card{background:var(--cream);border-radius:var(--rm);padding:38px 34px;
+  max-width:440px;width:100%;text-align:center;
+  box-shadow:var(--sh3),inset 0 1px 0 rgba(255,255,255,.5);
+  border:1px solid var(--border);position:relative;overflow:hidden;}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));}
+.login-icon{width:68px;height:68px;background:linear-gradient(135deg,var(--g3),var(--g1));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:30px;margin:0 auto 18px;box-shadow:0 8px 20px rgba(15,61,34,.3);}
+.login-card h2{color:var(--g1);font-size:20px;font-weight:700;margin-bottom:20px;}
+.login-card select,.login-card input{width:100%;padding:12px 16px;margin:7px 0;
+  border:1.5px solid var(--border);border-radius:var(--r);background:var(--white);
+  font-family:'Cairo',sans-serif;font-size:13px;color:var(--txt);outline:none;
+  transition:border-color .2s,box-shadow .2s;appearance:none;}
+.login-card select:focus,.login-card input:focus{border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,168,76,.14);}
+.role-btn{background:linear-gradient(135deg,var(--g3),var(--g1));color:#fff;
+  width:100%;padding:13px;margin:10px 0 6px;border:none;border-radius:var(--r);
+  font-weight:700;font-size:14px;font-family:'Cairo',sans-serif;cursor:pointer;
+  box-shadow:0 4px 15px rgba(15,61,34,.3);transition:transform .15s,box-shadow .15s;}
+.role-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(15,61,34,.4);}
+.close-login{margin-top:8px;background:transparent;border:none;color:var(--txt3);
+  cursor:pointer;font-size:12px;font-family:'Cairo',sans-serif;}
+.login-hint{margin-top:14px;font-size:10.5px;color:var(--txt3);background:var(--sand);
+  padding:9px 13px;border-radius:var(--rs);line-height:1.9;}
+
+/* ── DASHBOARD ── */
+.dash{padding:30px 28px;max-width:1380px;margin:0 auto;}
+.g2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));}
+.g3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));}
+.g4{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));}
+
+/* ── CARD ── */
+.card{background:var(--white);border-radius:var(--rm);padding:22px;
+  box-shadow:var(--sh1);border:1px solid var(--border);
+  transition:box-shadow .25s,transform .25s;animation:fadeUp .4s ease both;}
+.card:hover{box-shadow:var(--sh2);transform:translateY(-2px);}
+.card h3{font-size:15px;font-weight:700;color:var(--g2);margin-bottom:14px;
+  display:flex;align-items:center;gap:7px;}
+.card h3 i{color:var(--gold);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;margin-bottom:22px;flex-wrap:wrap;}
+.tab{padding:8px 18px;border-radius:var(--r);border:1.5px solid var(--border);
+  background:transparent;cursor:pointer;font-family:'Cairo',sans-serif;
+  font-size:13px;color:var(--txt2);transition:all .2s;font-weight:600;}
+.tab.active{background:linear-gradient(135deg,var(--g3),var(--g2));
+  color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(15,61,34,.25);}
+
+/* ── BADGES & BUTTONS ── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;
+  border-radius:var(--r);font-size:11px;font-weight:700;}
+.bg{background:rgba(26,92,56,.1);color:var(--g3);border:1px solid rgba(26,92,56,.2);}
+.bo{background:rgba(201,168,76,.12);color:#7A5B08;border:1px solid rgba(201,168,76,.3);}
+.br{background:rgba(200,40,40,.1);color:#a00;border:1px solid rgba(200,40,40,.2);}
+.bb{background:rgba(30,80,180,.1);color:#1245b0;border:1px solid rgba(30,80,180,.2);}
+.btn{border:none;padding:8px 18px;border-radius:var(--r);font-weight:600;
+  font-size:12.5px;font-family:'Cairo',sans-serif;cursor:pointer;margin:3px;
+  transition:transform .15s,opacity .15s;}
+.btn:hover{transform:translateY(-1px);opacity:.88;}
+.bp{background:linear-gradient(135deg,var(--g3),var(--g2));color:#fff;
+  box-shadow:0 3px 10px rgba(15,61,34,.25);}
+.bg2{background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--g0);box-shadow:0 3px 10px rgba(201,168,76,.3);}
+.bo2{background:transparent;border:1.5px solid var(--gold);color:var(--g3);}
+.bo2:hover{background:rgba(201,168,76,.08);}
+.br2{background:rgba(200,40,40,.1);border:1px solid rgba(200,40,40,.3);color:#a00;}
+
+/* ── PROPERTY CARD ── */
+.prop-card{background:var(--white);border-radius:var(--rm);overflow:hidden;
+  box-shadow:var(--sh1);border:1px solid var(--border);
+  transition:box-shadow .25s,transform .25s;animation:fadeUp .4s ease both;}
+.prop-card:hover{box-shadow:var(--sh2);transform:translateY(-3px);}
+.pimg{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.pt-apt    {background:linear-gradient(145deg,#1a3a5c 0%,#2d6a9f 55%,#1e4d73 100%);}
+.pt-villa  {background:linear-gradient(145deg,#0d3b1e 0%,#1e7a3e 55%,#2d9955 100%);}
+.pt-land   {background:linear-gradient(145deg,#3d2b0d 0%,#7a5c1e 40%,#4a8c2a 100%);}
+.pt-farm   {background:linear-gradient(145deg,#1a3d0d 0%,#3d7a1a 50%,#5a9e2a 100%);}
+.pt-shop   {background:linear-gradient(145deg,#7a3d00 0%,#c46e00 55%,#e8a020 100%);}
+.pt-ware   {background:linear-gradient(145deg,#1a1a2e 0%,#2d3561 55%,#1e2d5c 100%);}
+.pimg::before{content:'';position:absolute;inset:0;z-index:1;opacity:.22;}
+.pt-apt::before  {background:repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.14) 1px,transparent 1px,transparent 28px),repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.14) 1px,transparent 1px,transparent 28px);}
+.pt-villa::before{background:radial-gradient(ellipse 130% 70% at 50% 110%,rgba(255,255,255,.2),transparent);}
+.pt-land::before {background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0,rgba(255,255,255,.07) 1px,transparent 1px,transparent 40px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0,rgba(255,255,255,.07) 1px,transparent 1px,transparent 60px);}
+.pt-farm::before {background:radial-gradient(ellipse 160% 55% at 50% 100%,rgba(255,255,255,.22),transparent);}
+.pt-shop::before {background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 2px,transparent 2px,transparent 18px);}
+.pt-ware::before {background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0,rgba(255,255,255,.08) 1px,transparent 1px,transparent 22px);}
+.pimg-icon{position:relative;z-index:3;font-size:60px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));pointer-events:none;line-height:1;}
+.pimg-bot{position:absolute;bottom:0;left:0;right:0;height:50%;z-index:2;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);}
+.pimg-ov{position:absolute;inset:0;z-index:2;}
+.ptag{position:absolute;top:10px;right:10px;z-index:4;background:rgba(5,15,8,.72);
+  backdrop-filter:blur(8px);color:var(--gold2);font-size:10px;font-weight:700;
+  padding:3px 11px;border-radius:var(--r);border:1px solid rgba(201,168,76,.3);}
+.pgold{position:absolute;top:10px;left:10px;z-index:4;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--g0);font-size:9px;font-weight:800;padding:3px 9px;border-radius:var(--r);}
+.ploc{position:absolute;bottom:10px;right:10px;z-index:4;background:rgba(5,15,8,.65);
+  backdrop-filter:blur(8px);color:#fff;font-size:10px;padding:3px 10px;
+  border-radius:var(--r);display:flex;align-items:center;gap:4px;}
+.pbody{padding:16px 18px 18px;}
+.pprice{font-family:'Amiri',serif;font-size:21px;font-weight:700;color:var(--g2);margin-bottom:5px;}
+.pmeta{color:var(--txt3);font-size:11.5px;margin-bottom:10px;}
+.pdiv{height:1px;background:var(--borderl);margin:10px 0;}
+.match-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.match-pct{font-size:12px;font-weight:700;color:var(--g3);}
+.bar-bg{flex:1;height:6px;background:#e8dfc8;border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--g3),var(--g4));border-radius:3px;}
+.hidden-info{background:linear-gradient(135deg,#f0f9f4,#e8f5ed);border-radius:var(--rs);
+  padding:11px 13px;margin-top:10px;border-right:3px solid var(--g3);
+  display:none;font-size:12.5px;line-height:2;animation:fadeUp .3s ease;}
+.hidden-info.on{display:block;}
+
+/* ── STAT CARD ── */
+.stat{background:var(--white);border-radius:var(--rm);padding:20px 18px;
+  box-shadow:var(--sh1);border:1px solid var(--border);text-align:center;
+  transition:box-shadow .2s;animation:fadeUp .4s ease both;}
+.stat:hover{box-shadow:var(--sh2);}
+.stat-n{font-family:'Amiri',serif;font-size:34px;font-weight:700;color:var(--g2);line-height:1;}
+.stat-l{font-size:11px;color:var(--txt3);margin-top:5px;font-weight:600;}
+.stat-ic{font-size:24px;margin-bottom:7px;}
+
+/* ── TOGGLE ── */
+.tog-item{display:flex;justify-content:space-between;align-items:center;
+  padding:11px 15px;background:var(--cream);border-radius:var(--r);
+  margin-bottom:7px;font-size:13px;font-weight:600;color:var(--txt2);}
+.sw{position:relative;width:44px;height:22px;flex-shrink:0;}
+.sw input{display:none;}
+.sl{position:absolute;inset:0;background:#D0C8B8;border-radius:22px;cursor:pointer;transition:background .25s;}
+.sl:before{content:'';position:absolute;width:16px;height:16px;background:#fff;
+  border-radius:50%;top:3px;right:3px;transition:transform .25s;box-shadow:0 1px 4px rgba(0,0,0,.22);}
+input:checked+.sl{background:var(--g3);}
+input:checked+.sl:before{transform:translateX(-22px);}
+
+/* ── TABLE ── */
+.stab{width:100%;border-collapse:collapse;font-size:12.5px;}
+.stab th{background:var(--cream);padding:10px 13px;text-align:right;
+  font-weight:700;color:var(--txt2);border-bottom:2px solid var(--border);}
+.stab td{padding:9px 13px;border-bottom:1px solid var(--borderl);color:var(--txt);}
+.stab tr:hover td{background:var(--cream);}
+
+/* ── FORM ── */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.form-row.one{grid-template-columns:1fr;}
+.finput{width:100%;padding:11px 14px;border:1.5px solid var(--border);
+  border-radius:var(--r);background:var(--white);font-family:'Cairo',sans-serif;
+  font-size:13px;color:var(--txt);outline:none;transition:border-color .2s,box-shadow .2s;}
+.finput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.12);}
+.finput::placeholder{color:var(--txt3);}
+label.flabel{font-size:12px;font-weight:700;color:var(--txt2);display:block;margin-bottom:4px;}
+
+/* ── SEARCH ── */
+.srch-wrap{position:relative;margin-bottom:24px;}
+.srch-wrap i{position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  color:var(--gold);font-size:14px;pointer-events:none;}
+.srch-wrap input{width:100%;padding:13px 44px 13px 18px;border-radius:var(--r);
+  border:1.5px solid var(--border);background:var(--white);font-family:'Cairo',sans-serif;
+  font-size:13.5px;color:var(--txt);outline:none;box-shadow:var(--sh1);transition:all .2s;}
+.srch-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.12),var(--sh1);}
+.srch-wrap input::placeholder{color:var(--txt3);}
+
+/* ── SECTION HEADING ── */
+.sec-h{display:flex;align-items:center;gap:9px;margin:32px 0 16px;}
+.sec-h h2{font-family:'Amiri',serif;font-size:21px;font-weight:700;color:var(--g2);}
+.sec-h .hl{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);}
+.sec-h i{color:var(--gold);}
+
+/* ── BANNER ── */
+.banner{background:linear-gradient(135deg,#fffbee,#fff6d4);
+  border-right:4px solid var(--gold);padding:13px 18px;margin-bottom:24px;
+  border-radius:var(--rm);display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;box-shadow:var(--sh1);font-size:13px;color:#6B4F10;}
+
+/* ── NOTIFICATION ITEM ── */
+.notif{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;
+  border-radius:var(--rs);border:1px solid var(--borderl);background:var(--cream);
+  margin-bottom:10px;animation:fadeUp .3s ease;}
+.notif-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.notif-dot.green{background:var(--g3);}
+.notif-dot.gold{background:var(--gold);}
+.notif-dot.red{background:#d44;}
+
+/* ── PARTNER ITEM ── */
+.part-item{padding:11px 0;border-bottom:1px solid var(--borderl);}
+.part-item:last-child{border-bottom:none;}
+.part-item strong{color:var(--g2);font-size:13.5px;}
+.part-meta{color:var(--txt3);font-size:11px;margin-top:2px;}
+
+/* ── BUYER/SELLER TABS ── */
+.bstab{display:flex;gap:0;margin-bottom:22px;border:1.5px solid var(--border);
+  border-radius:var(--r);overflow:hidden;width:fit-content;}
+.bstab button{padding:9px 28px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;background:transparent;color:var(--txt3);transition:all .2s;}
+.bstab button.active{background:linear-gradient(135deg,var(--g3),var(--g2));color:#fff;}
+
+/* ── SCAN ITEM ── */
+.scan-item{display:flex;align-items:center;gap:12px;padding:11px 14px;
+  border-radius:var(--rs);border:1px solid var(--borderl);background:var(--cream);
+  margin-bottom:8px;}
+.scan-status{font-size:10px;font-weight:700;padding:2px 9px;border-radius:var(--r);}
+.ss-wait{background:#FEF3C7;color:#92400E;}
+.ss-ok{background:#D1FAE5;color:#065F46;}
+.ss-call{background:#DBEAFE;color:#1E3A8A;}
+
+/* ── PROGRESS STEPS ── */
+.steps{display:flex;gap:0;margin:16px 0;overflow-x:auto;}
+.step{flex:1;text-align:center;font-size:10.5px;padding:8px 4px;position:relative;min-width:80px;}
+.step::after{content:'';position:absolute;top:14px;left:0;width:100%;height:2px;background:#e0d4b8;z-index:0;}
+.step:last-child::after{display:none;}
+.step-dot{width:26px;height:26px;border-radius:50%;background:#e0d4b8;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 5px;
+  position:relative;z-index:1;font-size:11px;font-weight:700;}
+.step.done .step-dot{background:var(--g3);color:#fff;}
+.step.active .step-dot{background:var(--gold);color:var(--g0);}
+.step-label{color:var(--txt3);font-size:10px;}
+.step.done .step-label,.step.active .step-label{color:var(--txt2);font-weight:600;}
+
+/* ── CALENDAR ITEM ── */
+.cal-item{display:flex;align-items:center;gap:12px;padding:10px 0;
+  border-bottom:1px solid var(--borderl);}
+.cal-date{background:linear-gradient(135deg,var(--g3),var(--g2));color:#fff;
+  border-radius:var(--rs);padding:6px 10px;text-align:center;min-width:44px;}
+.cal-date .cd{font-size:18px;font-weight:700;line-height:1;}
+.cal-date .cm{font-size:9px;opacity:.8;}
+
+/* ── FINANCING CALC ── */
+.calc-result{background:linear-gradient(135deg,var(--g2),var(--g1));
+  color:#fff;border-radius:var(--rm);padding:18px;margin-top:14px;text-align:center;}
+.calc-result .cr-n{font-family:'Amiri',serif;font-size:28px;font-weight:700;color:var(--gold2);}
+.calc-result .cr-l{font-size:11px;opacity:.75;margin-top:3px;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .navbar{height:auto;padding:12px 14px;flex-direction:column;gap:8px;}
+  .dash{padding:16px 12px;}
+  .g3{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- DISCOUNT BUBBLE -->
+<div id="discountBubble">
+  <span class="close-bub" onclick="this.parentElement.style.display='none'">✕</span>
+  <strong>🌿 وفّر 10% على التوثيق!</strong><br>
+  لمستخدمي هدهد خصم حصري لدى موثقينا المعتمدين.<br>
+  <small style="color:var(--gold3);">حتى ولو تعاملتم خارج المنصة!</small>
+</div>
+
+<!-- LOGIN OVERLAY -->
+<div id="loginOverlay" class="login-overlay">
+  <div class="login-card">
+    <div class="login-icon">🕌</div>
+    <h2>دخول المهنيين والإدارة</h2>
+    <select id="roleSelect">
+      <option value="admin">👑 مدير المنصة</option>
+      <option value="agency">🏢 وكالة عقارية</option>
+      <option value="freelancer">👤 حر مستقل (صياد)</option>
+      <option value="notary">⚖️ موثق (Notaire)</option>
+      <option value="islamic_bank">🏦 بنك إسلامي</option>
+    </select>
+    <input type="password" id="loginPassword" placeholder="كلمة المرور">
+    <button class="role-btn" onclick="doLogin()">دخول</button>
+    <button class="close-login" onclick="closeLogin()">✕ إغلاق</button>
+    <p class="login-hint">كلمات المرور: 1234 (مدير) · 2222 (وكالة) · 3333 (حر) · 5555 (موثق) · 6666 (بنك)</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <nav class="navbar">
+    <div class="logo-area">
+      <div class="logo-icon">🦜</div>
+      <span class="logo-text">الهدهد</span>
+      <div class="demo-badge">نسخة توضيحية</div>
+    </div>
+    <div class="user-info">
+      <span id="urole" class="badge bo"><i class="fas fa-user"></i>&nbsp;زبون</span>
+      <button class="lang-btn">🇸🇦 عربي</button>
+      <button class="lang-btn" onclick="msg('English — قريباً')">🇬🇧 EN</button>
+      <button class="lang-btn" onclick="msg('Français — bientôt')">🇫🇷 FR</button>
+      <button class="login-btn" onclick="showLogin()">🔐 دخول المهنيين</button>
+    </div>
+  </nav>
+  <div id="dc" class="dash"></div>
+</div>
+
+<script>
+/* ════════════════════════════════════
+   CONFIG — كل ميزة قابلة للتفعيل/الإلغاء
+════════════════════════════════════ */
+const cfg = {
+  eyesEnabled: true,         // عيون الهدهد (السكريبت الذكي)
+  matchEnabled: true,         // المطابقة 80%
+  shieldEnabled: true,        // التعمية المتدرجة
+  b2bEnabled: true,           // التكامل البيني
+  goldPriority: true,         // أولوية الذهبي 24 ساعة
+  notaryDiscount: true,       // خصم الموثق 10%
+  islamicFinance: true,       // التمويل الإسلامي
+  freelancerMode: true,       // نظام الصياد الشاب
+  mapEnabled: true,           // الخرائط
+  callShield: true,           // حماية الاتصال
+};
+
+let role = null;
+let agencyWallet = 185000;
+let buyerWallet = 50000;
+let unlocked = {};
+
+const creds = {admin:'1234',agency:'2222',freelancer:'3333',notary:'5555',islamic_bank:'6666'};
+const roleNames = {admin:'👑 المدير',agency:'🏢 وكالة الأمان',freelancer:'👤 يوسف (حر)',notary:'⚖️ الأستاذ كمال',islamic_bank:'🏦 بنك البركة'};
+
+const notaries = [
+  {name:'الأستاذ كمال بوزيد',city:'الجزائر',phone:'0550 11 22 33',cases:12},
+  {name:'الأستاذة فاطمة عمر',city:'وهران',phone:'0555 44 55 66',cases:8},
+  {name:'الأستاذ رشيد بن علي',city:'قسنطينة',phone:'0561 77 88 99',cases:5},
+];
+const banks = [
+  {name:'بنك البركة الجزائري',contact:'023 45 67 89',rate:'مرابحة 4.5%'},
+  {name:'بنك السلام',contact:'021 98 76 54',rate:'إجارة 5%'},
+  {name:'الصندوق الوطني للتوفير',contact:'021 23 45 00',rate:'تمويل حلال 4%'},
+];
+
+const props = [
+  {id:'p1',type:'شقة فاخرة',price:'17,500,000',loc:'الجزائر - حيدرة',surface:'88',rooms:'3',halal:true,phone:'0550 12 34 56',addr:'حيدرة، شارع العرب، ب 12',ptype:'apt',icon:'🏢',fee:1000,gold:true,match:92},
+  {id:'p2',type:'فيلا مع حديقة',price:'32,000,000',loc:'الجزائر - بئر مراد',surface:'320',rooms:'5',halal:true,phone:'0555 98 76 54',addr:'بئر مراد رايس، طريق الشلف',ptype:'villa',icon:'🏡',fee:5000,gold:true,match:87},
+  {id:'p3',type:'أرض زراعية',price:'6,200,000',loc:'البليدة',surface:'1500',rooms:'-',halal:false,phone:'0771 23 45 67',addr:'البليدة، دوار السحاولة',ptype:'land',icon:'🌾',fee:3000,gold:false,match:74},
+  {id:'p4',type:'مزرعة ودواجن',price:'42,000,000',loc:'البويرة',surface:'5000',rooms:'4',halal:true,phone:'0666 11 22 33',addr:'البويرة، الطريق الوطني 5',ptype:'farm',icon:'🌿',fee:3000,gold:false,match:81},
+  {id:'p5',type:'محل تجاري',price:'8,800,000',loc:'الجزائر - باب الزوار',surface:'65',rooms:'-',halal:false,phone:'0770 55 44 33',addr:'باب الزوار، شارع العقيد لطفي',ptype:'shop',icon:'🏪',fee:2000,gold:false,match:68},
+  {id:'p6',type:'مستودع صناعي',price:'55,000,000',loc:'رويبة - المنطقة الصناعية',surface:'1200',rooms:'-',halal:true,phone:'0660 99 88 77',addr:'منطقة رويبة الصناعية، ق 7',ptype:'ware',icon:'🏭',fee:8000,gold:true,match:95},
+];
+
+const scanData = [
+  {src:'واد كنيس',type:'شقة 3 غرف',loc:'حيدرة',price:'18M',status:'ss-ok',label:'تم التحقق',phone:'05XX'},
+  {src:'فيسبوك - مجموعة عقار الجزائر',type:'فيلا 5 غرف',loc:'بئر مراد',price:'30M',status:'ss-call',label:'بانتظار المكالمة',phone:'07XX'},
+  {src:'واد كنيس',type:'أرض 800m²',loc:'بوفاريك',price:'4.5M',status:'ss-wait',label:'في الانتظار',phone:'--'},
+  {src:'تليغرام - عقارات العاصمة',type:'محل تجاري',loc:'الحراش',price:'7M',status:'ss-ok',label:'تم التحقق',phone:'06XX'},
+  {src:'واد كنيس',type:'مستودع صناعي',loc:'رويبة',price:'50M',status:'ss-wait',label:'في الانتظار',phone:'--'},
+];
+
+const agencyProps = [
+  {id:'ap1',type:'شقة حيدرة',price:'17.5M',status:'نشط',views:34,matches:3},
+  {id:'ap2',type:'فيلا بئر مراد',price:'32M',status:'نشط',views:21,matches:5},
+  {id:'ap3',type:'محل الحراش',price:'8.8M',status:'معلق',views:9,matches:1},
+];
+const agencyClients = [
+  {name:'أحمد بوعلام',type:'مشتري',need:'شقة 3 غرف، حيدرة، ≤20M',match:92,phone:'0550 XX XX'},
+  {name:'سارة مزيان',type:'مشتري',need:'فيلا مع حديقة، جنوب الجزائر',match:87,phone:'0770 XX XX'},
+  {name:'شركة البناء العصري',type:'مشتري',need:'مستودع صناعي، رويبة',match:95,phone:'023 XX XX'},
+];
+const b2bOffers = [
+  {from:'نخبة العقارات - الجزائر',type:'فيلا 4 غرف',loc:'حيدرة',commission:'3%',days:8},
+  {from:'دار الأمان - وهران',type:'شقة 2 غرف',loc:'وهران الجديدة',commission:'2.5%',days:3},
+];
+const freelancerSubmissions = [
+  {type:'شقة 2 غرف',loc:'باب الزوار',price:'9.5M',status:'قيد المراجعة',commission:'35,000'},
+  {type:'أرض 600m²',loc:'بوفاريك',price:'5M',status:'معتمد',commission:'50,000 ✅'},
+];
+const notaryCases = [
+  {parties:'أحمد ↔ سارة',type:'بيع شقة',loc:'حيدرة',date:'2025-06-10',status:'قيد التحضير'},
+  {parties:'شركة البناء ↔ مالك رويبة',type:'بيع مستودع',loc:'رويبة',date:'2025-06-18',status:'جاهز للتوقيع'},
+  {parties:'يوسف ↔ عائلة مزيان',type:'بيع أرض',loc:'بوفاريك',date:'2025-06-22',status:'بانتظار الوثائق'},
+];
+const bankRequests = [
+  {name:'أحمد بوعلام',amount:'12,000,000',type:'مرابحة',prop:'شقة حيدرة',status:'قيد الدراسة'},
+  {name:'سارة مزيان',amount:'22,000,000',type:'إجارة منتهية بالتمليك',prop:'فيلا بئر مراد',status:'موافقة أولية'},
+  {name:'يوسف الطاهر',amount:'6,500,000',type:'مرابحة',prop:'أرض بوفاريك',status:'بانتظار الوثائق'},
+];
+
+// ── HELPERS ──
+function msg(t){alert(t);}
+function showLogin(){document.getElementById('loginOverlay').style.display='flex';}
+function closeLogin(){document.getElementById('loginOverlay').style.display='none';}
+function doLogin(){
+  const r=document.getElementById('roleSelect').value;
+  const p=document.getElementById('loginPassword').value;
+  if(creds[r]===p){
+    role=r; closeLogin();
+    document.getElementById('urole').innerHTML=roleNames[r];
+    render();
+  }else alert('كلمة المرور غير صحيحة ❌');
+}
+function logout(){
+  role=null; agencyWallet=185000; buyerWallet=50000; unlocked={};
+  document.getElementById('urole').innerHTML='<i class="fas fa-user"></i>&nbsp;زبون';
+  render();
+}
+function unlock(id,fee,name,phone,addr){
+  if(!cfg.shieldEnabled){unlocked[id]={phone,addr};render();return;}
+  const w=role==='agency'?agencyWallet:buyerWallet;
+  if(w<fee){alert(`رصيد غير كافٍ (${w.toLocaleString()} DZD)\nاشحن رصيدك للمتابعة.`);return;}
+  if(role==='agency')agencyWallet-=fee;else buyerWallet-=fee;
+  unlocked[id]={phone,addr};
+  alert(`✅ تم خصم ${fee.toLocaleString()} DZD من رصيدك\n"${name}" — يمكنك الآن الاطلاع على معلومات المالك.`);
+  render();
+}
+function sw(key,label,val){cfg[key]=val;console.log(label,val?'ON':'OFF');}
+function tog(k,lbl){cfg[k]=!cfg[k];alert(`${lbl}: ${cfg[k]?'✅ مفعّل':'❌ مُلغى'}`);}
+
+// ── RENDER ──
+function render(){
+  const c=document.getElementById('dc');
+  if(role==='admin')c.innerHTML=adminPanel();
+  else if(role==='agency')c.innerHTML=agencyPanel();
+  else if(role==='freelancer')c.innerHTML=freelancerPanel();
+  else if(role==='notary')c.innerHTML=notaryPanel();
+  else if(role==='islamic_bank')c.innerHTML=bankPanel();
+  else c.innerHTML=publicPanel();
+}
+
+// ════════════════════════════════════
+// 1. PUBLIC PANEL
+// ════════════════════════════════════
+function publicPanel(){
+  // Build buyer tab (default)
+  const cards=props.map((p,i)=>{
+    const u=unlocked[p.id];
+    const hidHtml=u?`<div class="hidden-info on">📞 ${u.phone}<br>📍 ${u.addr}${cfg.islamicFinance?'<br><span class="badge bg">🌿 أهل للتمويل الإسلامي</span>':''}</div>`:'';
+    const goldTag=p.gold&&cfg.goldPriority?`<div class="pgold">⭐ ذهبي</div>`:'';
+    const matchBar=cfg.matchEnabled?`<div class="match-bar"><span class="match-pct">${p.match}% مطابقة</span><div class="bar-bg"><div class="bar-fill" style="width:${p.match}%"></div></div></div>`:'';
+    return `<div class="prop-card" style="animation-delay:${i*0.06}s">
+      <div class="pimg pt-${p.ptype}">
+        <div class="pimg-bot"></div>
+        <div class="pimg-icon">${p.icon}</div>
+        <div class="ptag">${p.type}</div>
+        ${goldTag}
+        <div class="ploc"><i class="fas fa-map-marker-alt" style="font-size:8px"></i> ${p.loc.split('-')[0].trim()}</div>
+      </div>
+      <div class="pbody">
+        <div class="pprice">${p.price} DZD</div>
+        <div class="pmeta">${p.surface}m² · ${p.rooms!=='-'?p.rooms+' غرف':p.rooms} · ${p.loc}</div>
+        ${p.halal?'<span class="badge bg">🌿 تمويل حلال متاح</span>':''}
+        ${matchBar}
+        <div class="pdiv"></div>
+        <button class="btn bp" onclick="unlock('${p.id}',${p.fee},'${p.type}','${p.phone}','${p.addr}')">
+          🔓 كشف التفاصيل · ${p.fee.toLocaleString()} DZD
+        </button>
+        <button class="btn bo2" onclick="msg('اتصال متاح بعد كشف التفاصيل')"><i class="fas fa-phone-alt"></i></button>
+        ${hidHtml}
+        ${cfg.notaryDiscount&&u?`<div style="margin-top:8px;padding:8px 10px;background:#f0f9f4;border-radius:10px;font-size:11.5px;color:var(--g2)">
+          🏷️ <strong>خصم 10%</strong> على رسوم التوثيق عند موثقينا المعتمدين!
+          ${cfg.islamicFinance?'<br>🏦 <strong style="color:var(--g3)">تمويل إسلامي متاح</strong> — <a href="#" onclick="msg(\'صفحة التمويل الإسلامي — قريباً\')">تقدّم بطلبك</a>':''}
+        </div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  // Seller form
+  const sellerForm=`
+    <div class="card" style="max-width:680px">
+      <h3><i class="fas fa-home"></i> رفع عقارك على المنصة</h3>
+      <div class="form-row"><div>
+        <label class="flabel">نوع العقار</label>
+        <select class="finput"><option>شقة</option><option>فيلا</option><option>أرض</option><option>مستودع</option><option>محل</option><option>مزرعة</option></select>
+      </div><div>
+        <label class="flabel">الولاية</label>
+        <select class="finput"><option>الجزائر</option><option>وهران</option><option>قسنطينة</option><option>البليدة</option><option>البويرة</option><option>أخرى</option></select>
+      </div></div>
+      <div class="form-row"><div>
+        <label class="flabel">المساحة (م²)</label>
+        <input class="finput" placeholder="مثال: 120">
+      </div><div>
+        <label class="flabel">الثمن المطلوب (DZD)</label>
+        <input class="finput" placeholder="مثال: 15,000,000">
+      </div></div>
+      <div class="form-row one"><div>
+        <label class="flabel">وصف مختصر</label>
+        <textarea class="finput" rows="3" placeholder="حالة العقار، الطابق، الوثائق..."></textarea>
+      </div></div>
+      <div class="form-row"><div>
+        <label class="flabel">اسمك الكامل</label>
+        <input class="finput" placeholder="الاسم واللقب">
+      </div><div>
+        <label class="flabel">رقم الهاتف</label>
+        <input class="finput" placeholder="06XX / 07XX">
+      </div></div>
+      <p style="font-size:11px;color:var(--txt3);margin-bottom:12px">* ستصلك رسالة تحقق. بعد الموافقة تُعرض على منصتنا وتصلك إشعارات بالزبائن الجادين.</p>
+      <button class="btn bp" onclick="msg('تم إرسال طلبك ✅\\nسيتصل بك أحد أعواننا للتحقق والتسجيل الكامل.')">إرسال الطلب</button>
+    </div>`;
+
+  return `
+    <div class="banner">
+      <span><i class="fas fa-star" style="color:var(--gold)"></i> عروض الصيف: خصومات حتى 15% على رسوم الكشف للعقارات المميزة ← الأسبوع القادم</span>
+      ${cfg.goldPriority?'<span class="gold-badge-nav">⭐ الباقة الذهبية: أولوية 24 ساعة</span>':''}
+    </div>
+
+    <!-- Buyer / Seller Tabs -->
+    <div class="bstab" id="bsTabBar">
+      <button class="active" onclick="setBSTab('buyer')"><i class="fas fa-search"></i> باحث عن عقار</button>
+      <button onclick="setBSTab('seller')"><i class="fas fa-home"></i> عندي عقار للبيع</button>
+    </div>
+
+    <!-- BUYER VIEW -->
+    <div id="buyerView">
+      <div class="srch-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="ابحث — نوع، مدينة، مساحة، ثمن…" oninput="filterProps(this.value)">
+      </div>
+      <div class="g3" id="propsGrid">${cards}</div>
+    </div>
+
+    <!-- SELLER VIEW -->
+    <div id="sellerView" style="display:none">${sellerForm}</div>
+
+    <!-- PARTNERS SECTION -->
+    <div class="sec-h"><i class="fas fa-handshake"></i><h2>الشركاء</h2><div class="hl"></div></div>
+    <div class="g2">
+      <div class="card">
+        <h3><i class="fas fa-gavel"></i> الموثقون المعتمدون</h3>
+        <p style="font-size:11.5px;color:var(--txt3);margin-bottom:12px">خصم 10% على رسوم التوثيق لمستخدمي المنصة — حتى للصفقات خارج هدهد!</p>
+        ${notaries.map(n=>`<div class="part-item"><strong>${n.name}</strong><div class="part-meta"><i class="fas fa-city" style="font-size:9px"></i> ${n.city} · 📞 ${n.phone} · ${n.cases} ملف نشط</div></div>`).join('')}
+        <div style="margin-top:12px"><button class="btn bo2" onclick="msg('طلب توثيق — سيتم التواصل مع أقرب موثق معتمد')">طلب توثيق</button></div>
+      </div>
+      <div class="card">
+        <h3><i class="fas fa-university"></i> البنوك الإسلامية الشريكة</h3>
+        <p style="font-size:11.5px;color:var(--txt3);margin-bottom:12px">تمويل عقاري حلال — مرابحة وإجارة منتهية بالتمليك</p>
+        ${banks.map(b=>`<div class="part-item"><strong>${b.name}</strong><div class="part-meta">📞 ${b.contact} · ${b.rate}</div></div>`).join('')}
+        <div style="margin-top:12px"><button class="btn bp" onclick="msg('طلب تمويل إسلامي — الاستمارة قريباً')">🏦 طلب تمويل إسلامي</button></div>
+      </div>
+    </div>`;
+}
+
+function setBSTab(t){
+  document.getElementById('buyerView').style.display=t==='buyer'?'':'none';
+  document.getElementById('sellerView').style.display=t==='seller'?'':'none';
+  document.querySelectorAll('.bstab button').forEach((b,i)=>b.classList.toggle('active',(t==='buyer'&&i===0)||(t==='seller'&&i===1)));
+}
+function filterProps(v){
+  document.querySelectorAll('#propsGrid .prop-card').forEach(c=>{
+    c.style.display=c.innerText.toLowerCase().includes(v.toLowerCase())?'':'none';
+  });
+}
+
+// ════════════════════════════════════
+// 2. ADMIN PANEL
+// ════════════════════════════════════
+function adminPanel(){
+  const toggles=[
+    ['eyesEnabled','عيون الهدهد (الكراولر الذكي)'],['matchEnabled','المطابقة الذكية 80%'],
+    ['shieldEnabled','التعمية المتدرجة'],['b2bEnabled','التكامل البيني B2B'],
+    ['goldPriority','أولوية الذهبي 24 ساعة'],['notaryDiscount','خصم الموثق 10%'],
+    ['islamicFinance','التمويل الإسلامي'],['freelancerMode','نظام الصياد الشاب'],
+    ['mapEnabled','الخرائط التفاعلية'],['callShield','حماية الاتصال'],
+  ];
+  return `
+    <div class="banner"><span>${'🎉 عروض الصيف نشطة — خصومات تصل إلى 15%'}</span>
+      <button class="btn bo2" onclick="msg('تعديل الرسالة — قريباً')">✏️ تعديل</button></div>
+    <div class="sec-h"><i class="fas fa-crown"></i><h2>لوحة السيادة</h2><div class="hl"></div></div>
+    <div class="g4" style="margin-bottom:22px">
+      <div class="stat"><div class="stat-ic">🏠</div><div class="stat-n">184</div><div class="stat-l">عقار نشط</div></div>
+      <div class="stat"><div class="stat-ic">🏢</div><div class="stat-n">14</div><div class="stat-l">وكالة مشتركة</div></div>
+      <div class="stat"><div class="stat-ic">👤</div><div class="stat-n">72</div><div class="stat-l">صياد حر</div></div>
+      <div class="stat"><div class="stat-ic">🤝</div><div class="stat-n">38</div><div class="stat-l">صفقة مكتملة</div></div>
+      <div class="stat"><div class="stat-ic">💰</div><div class="stat-n">3.2M</div><div class="stat-l">إيرادات DZD</div></div>
+      <div class="stat"><div class="stat-ic">🎯</div><div class="stat-n">87%</div><div class="stat-l">متوسط المطابقة</div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <h3><i class="fas fa-sliders-h"></i> مفاتيح السيادة</h3>
+        ${toggles.map(([k,l])=>`
+          <div class="tog-item"><span>${l}</span>
+            <label class="sw"><input type="checkbox" ${cfg[k]?'checked':''} onchange="cfg['${k}']=this.checked;msg('${l}: '+(this.checked?'✅ مفعّل':'❌ مُلغى'))"><span class="sl"></span></label>
+          </div>`).join('')}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="card">
+          <h3><i class="fas fa-eye"></i> عيون الهدهد — نتائج المسح</h3>
+          ${scanData.map(s=>`
+            <div class="scan-item">
+              <div style="flex:1"><div style="font-size:12.5px;font-weight:700">${s.type} · ${s.loc}</div>
+                <div style="font-size:11px;color:var(--txt3)">${s.src} · ${s.price} DZD</div></div>
+              <span class="scan-status ${s.status}">${s.label}</span>
+            </div>`).join('')}
+          <button class="btn bp" style="margin-top:8px" onclick="msg('تشغيل مسح جديد — قريباً')"><i class="fas fa-sync"></i> مسح جديد</button>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-gavel"></i> الموثقون</h3>
+          <table class="stab"><thead><tr><th>الاسم</th><th>المدينة</th><th>ملفات</th></tr></thead>
+            <tbody>${notaries.map(n=>`<tr><td>${n.name}</td><td>${n.city}</td><td>${n.cases}</td></tr>`).join('')}</tbody>
+          </table>
+          <button class="btn bp" style="margin-top:10px" onclick="msg('إضافة موثق — قريباً')">➕ إضافة موثق</button>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-university"></i> البنوك الإسلامية</h3>
+          <table class="stab"><thead><tr><th>البنك</th><th>النوع</th></tr></thead>
+            <tbody>${banks.map(b=>`<tr><td>${b.name}</td><td>${b.rate}</td></tr>`).join('')}</tbody>
+          </table>
+          <button class="btn bp" style="margin-top:10px" onclick="msg('إضافة بنك — قريباً')">➕ إضافة بنك</button>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px"><button class="btn bo2" onclick="logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button></div>`;
+}
+
+// ════════════════════════════════════
+// 3. AGENCY PANEL
+// ════════════════════════════════════
+function agencyPanel(){
+  const tabs=['my','clients','b2b','eyes','notifs','settings'];
+  const tabLabels=['🏠 عقاراتي','👥 الزبائن','🤝 B2B','👁️ عيون هدهد','🔔 إشعارات','⚙️ إعداداتي'];
+  const at=window._agTab||'my';
+  const tabBtns=tabs.map((t,i)=>`<button class="tab ${at===t?'active':''}" onclick="window._agTab='${t}';render()">${tabLabels[i]}</button>`).join('');
+
+  let content='';
+  if(at==='my'){
+    const pList=agencyProps.map(p=>`
+      <tr>
+        <td><strong>${p.type}</strong></td><td>${p.price} DZD</td>
+        <td><span class="badge ${p.status==='نشط'?'bg':'bo'}">${p.status}</span></td>
+        <td>${p.views} زيارة</td><td>${p.matches} طلب</td>
+        <td>
+          <button class="btn bp" onclick="msg('تعديل: ${p.type}')">✏️</button>
+          <button class="btn br2" onclick="msg('حذف: ${p.type}')">🗑️</button>
+        </td>
+      </tr>`).join('');
+    content=`<div class="card">
+      <h3><i class="fas fa-list"></i> عقاراتي المنشورة</h3>
+      <table class="stab"><thead><tr><th>النوع</th><th>السعر</th><th>الحالة</th><th>الزيارات</th><th>الطلبات</th><th>إجراء</th></tr></thead>
+        <tbody>${pList}</tbody></table>
+      <button class="btn bp" style="margin-top:12px" onclick="msg('رفع عقار جديد — النموذج الكامل قريباً')">➕ رفع عقار جديد</button>
+    </div>`;
+  }else if(at==='clients'){
+    content=`<div class="card">
+      <h3><i class="fas fa-users"></i> طلبات الزبائن المطابقة</h3>
+      ${agencyClients.map(c=>`
+        <div style="border:1px solid var(--borderl);border-radius:var(--rs);padding:13px 15px;margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <strong style="color:var(--g2)">${c.name}</strong>
+            <span class="badge bb">${c.type}</span>
+            <span class="badge bg">🎯 ${c.match}% مطابقة</span>
+          </div>
+          <div style="font-size:12px;color:var(--txt3);margin:6px 0">${c.need}</div>
+          <div class="match-bar"><span class="match-pct">${c.match}%</span>
+            <div class="bar-bg"><div class="bar-fill" style="width:${c.match}%"></div></div></div>
+          <button class="btn bp" onclick="msg('الاتصال بـ ${c.name} — ${c.phone}')">📞 اتصال</button>
+          <button class="btn bo2" onclick="msg('إرسال عروضك إلى ${c.name}')">📤 إرسال عروض</button>
+        </div>`).join('')}
+    </div>`;
+  }else if(at==='b2b'){
+    content=`<div class="card">
+      <h3><i class="fas fa-network-wired"></i> التكامل البيني — عروض الوكالات</h3>
+      ${b2bOffers.map(o=>`
+        <div style="border:1px solid var(--borderl);border-radius:var(--rs);padding:13px 15px;margin-bottom:10px">
+          <div style="font-weight:700;color:var(--g2)">${o.from}</div>
+          <div style="font-size:12px;color:var(--txt3);margin:4px 0">${o.type} · ${o.loc} · عمولة ${o.commission}</div>
+          <span class="badge br">⏱️ ${o.days} أيام متبقية</span>
+          <div style="margin-top:8px">
+            <button class="btn bp" onclick="msg('قبول شراكة مع ${o.from} ✅')">✅ قبول المشاركة</button>
+            <button class="btn bo2" onclick="msg('رفض عرض ${o.from}')">❌ رفض</button>
+          </div>
+        </div>`).join('')}
+      <button class="btn bg2" onclick="msg('نشر طلب شراكة — النموذج قريباً')">➕ طلب شريك لصفقتي</button>
+    </div>`;
+  }else if(at==='eyes'){
+    content=`<div class="card">
+      <h3><i class="fas fa-search"></i> عيون الهدهد — نتائج مسح السوق</h3>
+      <p style="font-size:11.5px;color:var(--txt3);margin-bottom:14px">الكراولر الذكي يمسح واد كنيس والمجموعات آلياً — يتحقق من كل عقار برسالة للمالك.</p>
+      ${scanData.map(s=>`
+        <div class="scan-item">
+          <div style="flex:1">
+            <div style="font-size:12.5px;font-weight:700">${s.type} — ${s.loc}</div>
+            <div style="font-size:11px;color:var(--txt3)">${s.src} · ${s.price} DZD</div>
+          </div>
+          <span class="scan-status ${s.status}">${s.label}</span>
+          ${s.status==='ss-ok'?`<button class="btn bp" onclick="msg('الاتصال بالمالك — ${s.phone}')">📞</button>`:''}
+        </div>`).join('')}
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn bp" onclick="msg('تشغيل مسح جديد')"><i class="fas fa-sync"></i> مسح الآن</button>
+        <button class="btn bo2" onclick="msg('إعداد مصادر المسح')"><i class="fas fa-cog"></i> الإعدادات</button>
+      </div>
+    </div>`;
+  }else if(at==='notifs'){
+    const notifs=[
+      {dot:'green',text:'زبون جاد (أحمد) يبحث عن شقة 3 غرف بحيدرة — مطابقة 92%',time:'منذ 10 د'},
+      {dot:'gold',text:'عرض B2B جديد من وكالة نخبة: فيلا حيدرة — عمولة 3%',time:'منذ 1 ساعة'},
+      {dot:'green',text:'تم التحقق من عقار شقة حيدرة عبر عيون الهدهد',time:'منذ 3 ساعات'},
+      {dot:'red',text:'رصيد الوكالة منخفض — تبقى 185,000 DZD',time:'اليوم'},
+    ];
+    content=`<div class="card"><h3><i class="fas fa-bell"></i> الإشعارات</h3>
+      ${notifs.map(n=>`<div class="notif"><div class="notif-dot ${n.dot}"></div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:600">${n.text}</div>
+          <div style="font-size:10.5px;color:var(--txt3)">${n.time}</div></div></div>`).join('')}
+    </div>`;
+  }else if(at==='settings'){
+    const togAg=[
+      ['eyesEnabled','عيون الهدهد (الكراولر)'],['matchEnabled','المطابقة الذكية'],
+      ['shieldEnabled','التعمية المتدرجة'],['b2bEnabled','التكامل البيني'],
+      ['goldPriority','أولوية الباقة الذهبية'],['notaryDiscount','خصم التوثيق 10%'],
+    ];
+    content=`
+      <div class="g2">
+        <div class="card">
+          <h3><i class="fas fa-wallet"></i> المحفظة</h3>
+          <div style="font-size:13px;margin-bottom:6px">الرصيد الحالي:</div>
+          <div style="font-family:'Amiri',serif;font-size:30px;font-weight:700;color:var(--g2)">${agencyWallet.toLocaleString()} DZD</div>
+          <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn bg2" onclick="agencyWallet+=50000;render()">➕ شحن 50,000</button>
+            <button class="btn bo2" onclick="msg('طلب كشف حساب')">📄 كشف الحساب</button>
+          </div>
+          <div class="pdiv" style="margin:14px 0"></div>
+          <div style="font-size:12px;color:var(--txt3)">الباقة الحالية: <strong class="gold-badge-nav">⭐ ذهبية</strong></div>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-toggle-on"></i> تفعيل/إلغاء الخدمات</h3>
+          ${togAg.map(([k,l])=>`
+            <div class="tog-item"><span>${l}</span>
+              <label class="sw"><input type="checkbox" ${cfg[k]?'checked':''} onchange="cfg['${k}']=this.checked;msg('${l}: '+(this.checked?'مفعّل ✅':'مُلغى ❌'))"><span class="sl"></span></label>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div style="margin-top:12px"><button class="btn bo2" onclick="window._agTab=null;logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button></div>`;
+  }
+
+  return `
+    <div class="banner">
+      <span>🏢 وكالة الأمان العقارية &nbsp;|&nbsp; رصيد: <strong>${agencyWallet.toLocaleString()} DZD</strong></span>
+      <span class="gold-badge-nav">⭐ باقة ذهبية</span>
+    </div>
+    <div class="tabs">${tabBtns}</div>
+    ${content}`;
+}
+
+// ════════════════════════════════════
+// 4. FREELANCER PANEL (الصياد الشاب)
+// ════════════════════════════════════
+function freelancerPanel(){
+  const ft=window._frTab||'submit';
+  const tabs=[['submit','📤 رفع عقار'],['track','📊 متابعة'],['profile','👤 ملفي']];
+  const tabBtns=tabs.map(([k,l])=>`<button class="tab ${ft===k?'active':''}" onclick="window._frTab='${k}';render()">${l}</button>`).join('');
+  let content='';
+  if(ft==='submit'){
+    content=`<div class="card" style="max-width:680px">
+      <h3><i class="fas fa-upload"></i> رفع عقار جديد أو زبون جاد</h3>
+      <div class="bstab" id="frMode" style="margin-bottom:18px">
+        <button class="active" onclick="frMode('prop')">🏠 عقار للبيع</button>
+        <button onclick="frMode('client')">👤 زبون جاد</button>
+      </div>
+      <div id="frPropForm">
+        <div class="form-row"><div>
+          <label class="flabel">نوع العقار</label>
+          <select class="finput"><option>شقة</option><option>فيلا</option><option>أرض</option><option>مستودع</option><option>محل</option></select>
+        </div><div>
+          <label class="flabel">الولاية / البلدية</label>
+          <input class="finput" placeholder="مثال: الجزائر، حيدرة">
+        </div></div>
+        <div class="form-row"><div>
+          <label class="flabel">المساحة (م²)</label>
+          <input class="finput" placeholder="120">
+        </div><div>
+          <label class="flabel">الثمن التقريبي</label>
+          <input class="finput" placeholder="15,000,000 DZD">
+        </div></div>
+        <div class="form-row"><div>
+          <label class="flabel">اسم المالك</label>
+          <input class="finput" placeholder="الاسم الكامل">
+        </div><div>
+          <label class="flabel">هاتف المالك</label>
+          <input class="finput" placeholder="06XX / 07XX">
+        </div></div>
+        <div class="form-row one"><div>
+          <label class="flabel">وصف ووثائق</label>
+          <textarea class="finput" rows="2" placeholder="ملاحظات حول الحالة، الوثائق، الإطار القانوني..."></textarea>
+        </div></div>
+      </div>
+      <div id="frClientForm" style="display:none">
+        <div class="form-row"><div>
+          <label class="flabel">اسم الزبون</label><input class="finput" placeholder="الاسم الكامل">
+        </div><div>
+          <label class="flabel">الهاتف</label><input class="finput" placeholder="06XX">
+        </div></div>
+        <div class="form-row"><div>
+          <label class="flabel">نوع العقار المطلوب</label>
+          <select class="finput"><option>شقة</option><option>فيلا</option><option>أرض</option><option>مستودع</option></select>
+        </div><div>
+          <label class="flabel">الميزانية القصوى</label>
+          <input class="finput" placeholder="DZD">
+        </div></div>
+        <div class="form-row one"><div>
+          <label class="flabel">المنطقة المفضلة</label>
+          <input class="finput" placeholder="المدينة / الحي">
+        </div></div>
+      </div>
+      <p style="font-size:11px;color:var(--txt3);margin-bottom:12px">* عمولتك تُحسب تلقائياً عند إتمام الصفقة — ستصلك رسالة إشعار.</p>
+      <button class="btn bp" onclick="msg('تم إرسال المعلومات ✅\\nسيتصل بك العون للتحقق والتسجيل الكامل.')">إرسال</button>
+    </div>`;
+  }else if(ft==='track'){
+    content=`<div class="card">
+      <h3><i class="fas fa-chart-line"></i> متابعة تقديماتي</h3>
+      <table class="stab"><thead><tr><th>النوع</th><th>الموقع</th><th>السعر</th><th>الحالة</th><th>العمولة المتوقعة</th></tr></thead>
+        <tbody>${freelancerSubmissions.map(s=>`<tr>
+          <td>${s.type}</td><td>${s.loc}</td><td>${s.price} DZD</td>
+          <td><span class="badge ${s.status==='معتمد'?'bg':'bo'}">${s.status}</span></td>
+          <td><strong>${s.commission} DZD</strong></td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <div style="margin-top:14px;padding:14px;background:var(--cream);border-radius:var(--rs)">
+        <div style="font-size:12px;color:var(--txt3)">إجمالي الأرباح المحصّلة</div>
+        <div style="font-family:'Amiri',serif;font-size:28px;font-weight:700;color:var(--g2)">50,000 DZD</div>
+      </div>
+    </div>`;
+  }else if(ft==='profile'){
+    content=`<div class="card" style="max-width:500px">
+      <h3><i class="fas fa-user-circle"></i> ملفي الشخصي</h3>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+        <div style="width:56px;height:56px;background:linear-gradient(135deg,var(--g3),var(--g2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">👤</div>
+        <div><div style="font-size:16px;font-weight:700">يوسف الطاهر</div><div style="font-size:12px;color:var(--txt3)">حر مستقل · منذ يناير 2025</div></div>
+      </div>
+      <div class="form-row one"><label class="flabel">الاسم الكامل</label><input class="finput" value="يوسف الطاهر"></div>
+      <div class="form-row"><div><label class="flabel">الهاتف</label><input class="finput" value="0550 33 44 55"></div>
+        <div><label class="flabel">الولاية</label><input class="finput" value="الجزائر"></div></div>
+      <button class="btn bp" onclick="msg('تم حفظ التعديلات ✅')">💾 حفظ التعديلات</button>
+      <div class="pdiv" style="margin:14px 0"></div>
+      <button class="btn bo2" onclick="window._frTab=null;logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+    </div>`;
+  }
+  return `
+    <div class="banner"><span>👤 يوسف الطاهر — الصياد الحر</span></div>
+    <div class="tabs">${tabBtns}</div>
+    ${content}`;
+}
+function frMode(m){
+  document.getElementById('frPropForm').style.display=m==='prop'?'':'none';
+  document.getElementById('frClientForm').style.display=m==='client'?'':'none';
+  document.querySelectorAll('#frMode button').forEach((b,i)=>b.classList.toggle('active',(m==='prop'&&i===0)||(m==='client'&&i===1)));
+}
+
+// ════════════════════════════════════
+// 5. NOTARY PANEL
+// ════════════════════════════════════
+function notaryPanel(){
+  const nt=window._ntTab||'cases';
+  const tabs=[['cases','📋 الملفات'],['discount','🏷️ خصم التوثيق'],['calendar','📅 المواعيد'],['profile','👤 ملفي']];
+  const tabBtns=tabs.map(([k,l])=>`<button class="tab ${nt===k?'active':''}" onclick="window._ntTab='${k}';render()">${l}</button>`).join('');
+  let content='';
+  if(nt==='cases'){
+    content=`<div class="card">
+      <h3><i class="fas fa-folder-open"></i> ملفات التوثيق النشطة</h3>
+      ${notaryCases.map((c,i)=>`
+        <div style="border:1px solid var(--borderl);border-radius:var(--rs);padding:13px 15px;margin-bottom:10px;animation-delay:${i*.07}s" class="card" style="padding:13px">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+            <strong style="color:var(--g2)">${c.parties}</strong>
+            <span class="badge ${c.status==='جاهز للتوقيع'?'bg':c.status==='قيد التحضير'?'bo':'br'}">${c.status}</span>
+          </div>
+          <div style="font-size:12px;color:var(--txt3);margin:5px 0">${c.type} · ${c.loc} · موعد: ${c.date}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn bp" onclick="msg('فتح ملف: ${c.parties}')">📂 فتح الملف</button>
+            <button class="btn bo2" onclick="msg('إرسال إشعار للأطراف')">📤 إشعار</button>
+            ${c.status==='جاهز للتوقيع'?`<button class="btn bg2" onclick="msg('تأكيد التوقيع ✅')">✍️ تأكيد التوقيع</button>`:''}
+          </div>
+        </div>`).join('')}
+      <button class="btn bp" onclick="msg('إضافة ملف جديد')">➕ ملف جديد</button>
+    </div>`;
+  }else if(nt==='discount'){
+    content=`<div class="card" style="max-width:560px">
+      <h3><i class="fas fa-tag"></i> إدارة خصم التوثيق 10%</h3>
+      <div style="background:linear-gradient(135deg,#f0f9f4,#e8f5ed);border:1.5px solid rgba(26,92,56,.2);border-radius:var(--rm);padding:18px;margin-bottom:18px;text-align:center">
+        <div style="font-size:38px;font-weight:900;color:var(--g2)">10%</div>
+        <div style="font-size:13px;color:var(--txt2)">خصم على رسوم التوثيق لمستخدمي منصة هدهد</div>
+        <div style="font-size:11px;color:var(--txt3);margin-top:4px">يُطبَّق حتى للصفقات خارج المنصة</div>
+      </div>
+      <div class="tog-item"><span>تفعيل الخصم للمستخدمين الجدد</span>
+        <label class="sw"><input type="checkbox" checked onchange="msg('تغيير حالة الخصم')"><span class="sl"></span></label></div>
+      <div class="tog-item"><span>طلب تأكيد هوية المنصة</span>
+        <label class="sw"><input type="checkbox" checked><span class="sl"></span></label></div>
+      <div style="margin-top:14px">
+        <label class="flabel">رمز الخصم الخاص بمكتبك</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input class="finput" value="HODHOD-KAMAL-10" readonly style="font-weight:700;letter-spacing:1px">
+          <button class="btn bg2" onclick="msg('تم نسخ الرمز!')">نسخ</button>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:var(--txt3)">
+        <strong>الإحصائيات:</strong><br>
+        خصومات مُطبّقة هذا الشهر: <strong>7</strong> ملفات ·
+        إجمالي الخصم الممنوح: <strong>84,000 DZD</strong>
+      </div>
+    </div>`;
+  }else if(nt==='calendar'){
+    const appts=[
+      {day:'15',month:'يون',parties:'أحمد ↔ سارة',type:'شقة',time:'10:00 ص'},
+      {day:'18',month:'يون',parties:'شركة البناء ↔ مالك رويبة',type:'مستودع',time:'14:00 م'},
+      {day:'22',month:'يون',parties:'يوسف ↔ عائلة مزيان',type:'أرض',time:'09:00 ص'},
+    ];
+    content=`<div class="card">
+      <h3><i class="fas fa-calendar-alt"></i> مواعيد التوقيع</h3>
+      ${appts.map(a=>`<div class="cal-item">
+        <div class="cal-date"><div class="cd">${a.day}</div><div class="cm">${a.month}</div></div>
+        <div style="flex:1"><strong>${a.parties}</strong>
+          <div style="font-size:11.5px;color:var(--txt3)">${a.type} · ${a.time}</div></div>
+        <button class="btn bp" onclick="msg('تأكيد موعد: ${a.parties}')">✅</button>
+      </div>`).join('')}
+      <button class="btn bp" style="margin-top:12px" onclick="msg('إضافة موعد جديد')">➕ موعد جديد</button>
+    </div>`;
+  }else if(nt==='profile'){
+    content=`<div class="card" style="max-width:500px">
+      <h3><i class="fas fa-balance-scale"></i> ملف الموثق</h3>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+        <div style="width:56px;height:56px;background:linear-gradient(135deg,var(--g3),var(--g2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">⚖️</div>
+        <div><div style="font-size:16px;font-weight:700">الأستاذ كمال بوزيد</div><div style="font-size:12px;color:var(--txt3)">موثق معتمد · الجزائر</div></div>
+      </div>
+      <div class="form-row"><div><label class="flabel">الاسم</label><input class="finput" value="كمال بوزيد"></div>
+        <div><label class="flabel">الهاتف</label><input class="finput" value="0550 11 22 33"></div></div>
+      <div class="form-row one"><div><label class="flabel">العنوان المهني</label>
+        <input class="finput" value="شارع العقيد لطفي، باب الجديد، الجزائر"></div></div>
+      <button class="btn bp" onclick="msg('تم الحفظ ✅')">💾 حفظ</button>
+      <div class="pdiv" style="margin:14px 0"></div>
+      <button class="btn bo2" onclick="window._ntTab=null;logout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+    </div>`;
+  }
+  return `
+    <div class="banner"><span>⚖️ الأستاذ كمال بوزيد — موثق معتمد · الجزائر</span></div>
+    <div class="tabs">${tabBtns}</div>
+    ${content}`;
+}
+
+// ════════════════════════════════════
+// 6. ISLAMIC BANK PANEL
+// ════════════════════════════════════
+function bankPanel(){
+  const bt=window._bkTab||'requests';
+  const tabs=[['requests','📋 طلبات التمويل'],['calc','🧮 حاسبة المرابحة'],['profile','🏦 ملف البنك']];
+  const tabBtns=tabs.map(([k,l])=>`<button class="tab ${bt===k?'active':''}" onclick="window._bkTab='${k}';render()">${l}</button>`).join('');
+  let content='';
+  if(bt==='requests'){
+    content=`<div class="card">
+      <h3><i class="fas fa-file-invoice-dollar"></i> طلبات التمويل الإسلامي</h3>
+      ${bankRequests.map((r,i)=>`
+        <div style="border:1px solid var(--borderl);border-radius:var(--rs);padding:13px 15px;margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+            <strong style="color:var(--g2)">${r.name}</strong>
+            <span class="badge ${r.status==='موافقة أولية'?'bg':r.status==='قيد الدراسة'?'bo':'br'}">${r.status}</span>
+          </div>
+          <div style="font-size:12px;color:var(--txt3);margin:5px 0">
+            ${r.prop} · ${r.type} · المبلغ: <strong>${r.amount} DZD</strong>
+          </div>
+          <div class="steps">
+            ${['الطلب','الدراسة','الموافقة','الصرف'].map((s,si)=>`
+              <div class="step ${si===0||si===1?'done':si===2&&r.status==='موافقة أولية'?'active':''}">
+                <div class="step-dot">${si<2?'✓':si+1}</div>
+                <div class="step-label">${s}</div>
+              </div>`).join('')}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <button class="btn bp" onclick="msg('فتح ملف ${r.name}')">📂 الملف</button>
+            <button class="btn bg2" onclick="msg('الموافقة على طلب ${r.name} ✅')">✅ موافقة</button>
+            <button class="btn br2" onclick="msg('رفض طلب ${r.name}')">❌ رفض</button>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  }else if(bt==='calc'){
+    content=`<div class="card" style="max-width:520px">
+      <h3><i class="fas fa-calculator"></i> حاسبة التمويل الإسلامي (مرابحة)</h3>
+      <div class="form-row"><div>
+        <label class="flabel">ثمن العقار (DZD)</label>
+        <input class="finput" id="calcPrice" placeholder="20,000,000" oninput="calcMurabaha()">
+      </div><div>
+        <label class="flabel">نسبة الدفع الأولي %</label>
+        <input class="finput" id="calcDown" placeholder="20" oninput="calcMurabaha()">
+      </div></div>
+      <div class="form-row"><div>
+        <label class="flabel">نسبة المرابحة السنوية %</label>
+        <input class="finput" id="calcRate" placeholder="4.5" oninput="calcMurabaha()">
+      </div><div>
+        <label class="flabel">مدة التمويل (سنوات)</label>
+        <input class="finput" id="calcYears" placeholder="15" oninput="calcMurabaha()">
+      </div></div>
+      <div id="calcResult" class="calc-result" style="display:none">
+        <div style="font-size:12px;opacity:.75;margin-bottom:6px">القسط الشهري التقريبي</div>
+        <div class="cr-n" id="calcMonthly">—</div>
+        <div class="cr-l">وفق نظام المرابحة الإسلامية · لا ربا ولا فوائد</div>
+        <div style="margin-top:10px;font-size:11px;opacity:.7" id="calcDetail"></div>
+      </div>
+      <p style="font-size:10.5px;color:var(--txt3);margin-top:12px">* الأرقام تقديرية — للاستشارة الرسمية تواصل مع أحد محللينا.</p>
+    </div>`;
+  }else if(bt==='profile'){
+    content=`<div class="card" style="max-width:500px">
+      <h3><i class="fas fa-landmark"></i> ملف البنك</h3>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+        <div style="width:56px;height:56px;background:linear-gradient(135deg,var(--g3),var(--g2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">🏦</div>
+        <div><div style="font-size:16px;font-weight:700">بنك البركة الجزائري</div>
+          <div style="font-size:12px;color:var(--txt3)">تمويل إسلامي · مرابحة وإجارة</div></div>
+      </div>
+      <div class="form-row one"><div><label class="flabel">المقر الرئيسي</label>
+        <input class="finput" value="شارع العربي بن مهيدي، الجزائر"></div></div>
+      <div class="form-row"><div><label class="flabel">الهاتف</label><input class="finput" value="023 45 67 89"></div>
+        <div><label class="flabel">البريد الإلكتروني</label><input class="finput" value="info@baraka-dz.com"></div></div>
+      <button class="btn bp" onclick="msg('تم الحفظ ✅')">💾 حفظ</button>
+      <div class="pdiv" style="margin:14px 0"></div>
+      <button class="btn bo2" onclick="window._bkTab=null;logout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+    </div>`;
+  }
+  return `
+    <div class="banner"><span>🏦 بنك البركة الجزائري — التمويل العقاري الإسلامي</span></div>
+    <div class="tabs">${tabBtns}</div>
+    ${content}`;
+}
+
+function calcMurabaha(){
+  const price=parseFloat((document.getElementById('calcPrice').value||'').replace(/,/g,''));
+  const down=parseFloat(document.getElementById('calcDown').value||0)/100;
+  const rate=parseFloat(document.getElementById('calcRate').value||0)/100;
+  const years=parseFloat(document.getElementById('calcYears').value||0);
+  const res=document.getElementById('calcResult');
+  if(price&&rate&&years){
+    const financed=price*(1-down);
+    const total=financed*(1+rate*years);
+    const monthly=total/(years*12);
+    document.getElementById('calcMonthly').textContent=Math.round(monthly).toLocaleString('ar-DZ')+' DZD';
+    document.getElementById('calcDetail').textContent=`المبلغ الممول: ${Math.round(financed).toLocaleString()} DZD · الإجمالي: ${Math.round(total).toLocaleString()} DZD`;
+    res.style.display='block';
+  }
+}
+
+// ── BOOT ──
+window._agTab=null; window._frTab=null; window._ntTab=null; window._bkTab=null;
+render();
+</script>
+</body>
+</html>
